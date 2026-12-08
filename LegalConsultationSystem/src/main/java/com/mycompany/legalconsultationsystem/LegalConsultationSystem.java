@@ -1,6 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- */
 package com.mycompany.legalconsultationsystem;
 
 import java.util.Scanner;
@@ -47,6 +44,43 @@ public class LegalConsultationSystem {
             System.out.println("نوع القضية: " + type);
             if (choice >= 1 && choice <= 4) {
                 customer.saveCustomerInfo(type);
+                input.nextLine();
+
+int appointmentChoice = 0;
+
+while (appointmentChoice != 3) {
+
+    System.out.println("1. حجز موعد");
+    System.out.println("2. عرض المواعيد المحجوزة");
+    System.out.println("3. خروج");
+    System.out.println("الرجاء اختيار العملية:");
+
+    while (!input.hasNextInt()) {
+        System.out.println("الرجاء إدخال رقم صحيح:");
+        input.next();
+    }
+
+    appointmentChoice = input.nextInt();
+    input.nextLine();
+
+    switch (appointmentChoice) {
+
+        case 1:
+            customer.bookAppointment(input);
+            break;
+
+        case 2:
+            customer.viewBookedAppointments();
+            break;
+
+        case 3:
+            System.out.println("شكراً لاستخدام النظام");
+            break;
+
+        default:
+            System.out.println("اختيار غير صحيح");
+    }
+}
             }
         } else {
             System.out.println("البيانات المدخلة غير صحيحة");

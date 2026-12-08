@@ -1,11 +1,9 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package com.mycompany.legalconsultationsystem;
 
 import java.io.*;
 import java.util.Scanner;
+import java.time.*;
+import java.time.format.*;
 
 /**
  *
@@ -69,4 +67,34 @@ public class Customer {
             System.out.println("حدث خطأ أثناء حفظ البيانات");
         }
     }
+
+    // حجز موعد
+    public void bookAppointment(Scanner input) {
+
+        try {
+            System.out.println("الرجاء إدخال تاريخ الموعد (YYYY-MM-DD)");
+            String date = input.nextLine();
+
+            LocalDate.parse(date);
+
+            System.out.println("الرجاء إدخال وقت الموعد (HH:MM)");
+            String time = input.nextLine();
+
+            LocalTime.parse(time);
+
+            Appointment appointment = new Appointment(customerID, date, time);
+
+            appointment.book();
+            appointment.viewDetails();
+
+        } catch (DateTimeParseException e) {
+            System.out.println("صيغة التاريخ أو الوقت غير صحيحة، الرجاء المحاولة مرة أخرى");
+        }
+    }
+
+    public void viewBookedAppointments() {
+        Appointment.viewAppointmentsForCustomer(customerID);
+
+    }
+
 }
