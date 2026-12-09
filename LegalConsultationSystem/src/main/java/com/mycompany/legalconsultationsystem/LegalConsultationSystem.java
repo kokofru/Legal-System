@@ -1,5 +1,11 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ */
 package com.mycompany.legalconsultationsystem;
 
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.time.format.DateTimeParseException;
 import java.util.Scanner;
 
 /**
@@ -46,41 +52,22 @@ public class LegalConsultationSystem {
                 customer.saveCustomerInfo(type);
                 input.nextLine();
 
-int appointmentChoice = 0;
+                System.out.println("الرجاء إدخال تاريخ الموعد:");
+                String date = input.nextLine();
 
-while (appointmentChoice != 3) {
+                System.out.println("الرجاء إدخال وقت الموعد:");
+                String time = input.nextLine();
 
-    System.out.println("1. حجز موعد");
-    System.out.println("2. عرض المواعيد المحجوزة");
-    System.out.println("3. خروج");
-    System.out.println("الرجاء اختيار العملية:");
+                try {
+                LocalDate.parse(date);
+                LocalTime.parse(time);
 
-    while (!input.hasNextInt()) {
-        System.out.println("الرجاء إدخال رقم صحيح:");
-        input.next();
-    }
-
-    appointmentChoice = input.nextInt();
-    input.nextLine();
-
-    switch (appointmentChoice) {
-
-        case 1:
-            customer.bookAppointment(input);
-            break;
-
-        case 2:
-            customer.viewBookedAppointments();
-            break;
-
-        case 3:
-            System.out.println("شكراً لاستخدام النظام");
-            break;
-
-        default:
-            System.out.println("اختيار غير صحيح");
-    }
-}
+                Appointment appointment = new Appointment(customerID, date, time);
+                appointment.book();
+                appointment.viewDetails();
+                } catch (DateTimeParseException e) {
+                System.out.println("صيغة التاريخ أو الوقت غير صحيحة");
+                }
             }
         } else {
             System.out.println("البيانات المدخلة غير صحيحة");
