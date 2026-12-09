@@ -1,3 +1,4 @@
+
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/UnitTests/JUnit5TestClass.java to edit this template
@@ -19,7 +20,7 @@ import static org.junit.jupiter.api.Assertions.*;
  * @author alyah
  */
 public class CustomerTest {
-    
+
     public CustomerTest() {
     }
 
@@ -41,8 +42,8 @@ public class CustomerTest {
         assertFalse(instance.enterPersonalInfo(1, null, phone));
         assertFalse(instance.enterPersonalInfo(1, name, null));
         assertFalse(instance.enterPersonalInfo(1, "   ", phone));
-        System.out.println("testEnterPersonalInfo passed");
 
+        System.out.println("testEnterPersonalInfo passed");
     }
 
     @Test
@@ -105,51 +106,57 @@ public class CustomerTest {
 
         assertTrue(result.contains(expResult));
         System.out.println("testSaveCustomerInfo passed");
-
     }
+
     @Test
     public void testInvalidDate() throws Exception {
-    String input = "Sara\n0501234567\n2\n2026-13-20\n10:00\n";
+        String input = "Sara\n0501234567\n2\n1\n2026-13-20\n3\n";
 
-    InputStream oldInput = System.in;
-    PrintStream oldOutput = System.out;
-    ByteArrayOutputStream output = new ByteArrayOutputStream();
+        InputStream oldInput = System.in;
+        PrintStream oldOutput = System.out;
+        ByteArrayOutputStream output = new ByteArrayOutputStream();
 
-    try {
-        System.setIn(new ByteArrayInputStream(input.getBytes()));
-        System.setOut(new PrintStream(output, true, "UTF-8"));
+        try {
+            System.setIn(new ByteArrayInputStream(input.getBytes()));
+            System.setOut(new PrintStream(output, true, "UTF-8"));
 
-        LegalConsultationSystem.main(null);
+            LegalConsultationSystem.main(null);
 
-        String result = output.toString("UTF-8");
-        assertTrue(result.contains("صيغة التاريخ أو الوقت غير صحيحة"), result);
-    } finally {
-        System.setIn(oldInput);
-        System.setOut(oldOutput);
+            String result = output.toString("UTF-8");
+
+            assertTrue(result.contains("صيغة التاريخ أو الوقت غير صحيحة"), result);
+
+        } finally {
+            System.setIn(oldInput);
+            System.setOut(oldOutput);
+        }
+
+        System.out.println("testInvalidDate passed");
     }
-    System.out.println("testInvalidDate passed");
-    }
+
     @Test
     public void testInvalidTime() throws Exception {
-    String input = "Sara\n0501234567\n2\n2026-12-20\n25:70\n";
+        String input = "Sara\n0501234567\n2\n1\n2026-12-20\n25:70\n3\n";
 
-    InputStream oldInput = System.in;
-    PrintStream oldOutput = System.out;
-    ByteArrayOutputStream output = new ByteArrayOutputStream();
+        InputStream oldInput = System.in;
+        PrintStream oldOutput = System.out;
+        ByteArrayOutputStream output = new ByteArrayOutputStream();
 
-    try {
-        System.setIn(new ByteArrayInputStream(input.getBytes()));
-        System.setOut(new PrintStream(output, true, "UTF-8"));
+        try {
+            System.setIn(new ByteArrayInputStream(input.getBytes()));
+            System.setOut(new PrintStream(output, true, "UTF-8"));
 
-        LegalConsultationSystem.main(null);
+            LegalConsultationSystem.main(null);
 
-        String result = output.toString("UTF-8");
-        assertTrue(result.contains("صيغة التاريخ أو الوقت غير صحيحة"));
-    } finally {
-        System.setIn(oldInput);
-        System.setOut(oldOutput);
+            String result = output.toString("UTF-8");
+
+            assertTrue(result.contains("صيغة التاريخ أو الوقت غير صحيحة"), result);
+
+        } finally {
+            System.setIn(oldInput);
+            System.setOut(oldOutput);
+        }
+
+        System.out.println("testInvalidTime passed");
     }
-    System.out.println("testInvalidTime passed");
-    }
-    
 }
